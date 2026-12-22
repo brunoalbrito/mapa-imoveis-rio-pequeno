@@ -31,7 +31,7 @@ header p{margin:0 0 14px;max-width:68ch}
 <div class="f"><div role="group" aria-label="Negócio" id="fb"></div><div role="group" aria-label="Tipo" id="ft"></div></div>
 </header>
 <style>
-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,min(42vw,560px))}
 .m{position:sticky;top:0;height:100vh;background:var(--land);overflow:hidden}
 .m svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .z{position:absolute;right:12px;top:12px;display:grid;gap:6px}
@@ -51,14 +51,15 @@ main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}
 #list h2{margin:0 0 8px;font-size:18px;line-height:1.25;display:flex;gap:10px;align-items:center}
 #list h2 button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-weight:800}
 #list h2 small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
-.v{display:block;width:100%;height:220px;border:0;border-radius:6px;background:var(--line);margin:4px 0 8px}
-.n{margin:0 0 4px 54px;font-size:14px;color:var(--soft)}
-.a{display:block;text-decoration:none;padding:9px 0 9px 54px}
+.v{display:block;width:100%;aspect-ratio:3/2;border:0;border-radius:8px}
+.vb{position:relative;background:var(--line);border-radius:8px;margin:8px 0 10px;overflow:hidden}.vb::before{content:'Carregando a imagem';position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:14px}.vb .v{position:relative}
+.n{margin:0 0 4px;font-size:14px;color:var(--soft)}
+.a{display:block;text-decoration:none;padding:9px 0}
 .a em{display:table;font-style:normal;font-weight:600;border:2px solid;border-radius:6px;padding:7px 14px;margin-top:6px}.r em{color:var(--rent)}.s em{color:var(--sale)}
 .a:hover u{text-decoration-thickness:2px}
 .a b{font-size:20px;font-weight:800}.r b{color:var(--rent)}.s b{color:var(--sale)}
 .a span{display:block}.a i{font-style:normal;color:var(--soft);font-size:14px;display:block}
-.g{margin-left:54px;font-size:14px;display:inline-block;padding:8px 0}
+.g{font-size:14px;display:inline-block;padding:8px 0}
 footer{padding:20px;font-size:14px;color:var(--soft)}
 @media(max-width:760px){#list section{scroll-margin-top:12px}}
 </style>
@@ -116,7 +117,7 @@ function draw(){
  svg.innerHTML=`<defs>${defs}</defs><g transform="translate(${w/2-cx*k} ${h/2-cy*k}) scale(${k})">${base}${lab}</g>${pins}`;
 }
 function list(){
- $('list').innerHTML=P.filter(p=>vis(p).length).map(p=>`<section id="p${p.i}" class="${p.i==sel?'on':''}"><h2><button data-i="${p.i}" aria-label="Mostrar ${p.i+1} no mapa">${p.i+1}</button><span>${p.r}<small>${p.x||''}</small></span></h2>${p.v?`<iframe class="v" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="${p.q==2?'Vista da rua':'Frente do imóvel'}: ${p.r}" src="https://www.google.com/maps/embed?pb=!3m1!1spt-BR!5m1!1spt-BR!6m7!1m6!2m2!1d${p.v[0]}!2d${p.v[1]}!3f${p.v[2]}!4f5!5f0.7"></iframe>${p.q?`<p class="n">${p.q==1?'Fachada provável: o número não aparece na imagem.':'Vista da rua, não do imóvel: não localizei a fachada.'}</p>`:''}`:''}${vis(p).map(a=>`<a class="a ${a[0]}" href="${a[5]}" target="_blank" rel="noopener"><span><b>${a[2]}</b> ${a[0]=='r'?'para alugar':'à venda'}</span><u>${a[3]}</u>${a[4]?`<i>${a[4]}</i>`:''}<em>Ver fotos do anúncio</em></a>`).join('')}<a class="g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.r.replace(' e 215','')+', São Paulo - SP')}">Abrir no Google Maps</a></section>`).join('')||'<section>Nenhum imóvel com esses filtros.</section>';
+ $('list').innerHTML=P.filter(p=>vis(p).length).map(p=>`<section id="p${p.i}" class="${p.i==sel?'on':''}"><h2><button data-i="${p.i}" aria-label="Mostrar ${p.i+1} no mapa">${p.i+1}</button><span>${p.r}<small>${p.x||''}</small></span></h2>${p.v?`<div class="vb"><iframe class="v" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="${p.q==2?'Vista da rua':'Frente do imóvel'}: ${p.r}" src="https://www.google.com/maps/embed?pb=!3m1!1spt-BR!5m1!1spt-BR!6m7!1m6!2m2!1d${p.v[0]}!2d${p.v[1]}!3f${p.v[2]}!4f5!5f0.7"></iframe></div>${p.q?`<p class="n">${p.q==1?'Fachada provável: o número não aparece na imagem.':'Vista da rua, não do imóvel: não localizei a fachada.'}</p>`:''}`:''}${vis(p).map(a=>`<a class="a ${a[0]}" href="${a[5]}" target="_blank" rel="noopener"><span><b>${a[2]}</b> ${a[0]=='r'?'para alugar':'à venda'}</span><u>${a[3]}</u>${a[4]?`<i>${a[4]}</i>`:''}<em>Ver fotos do anúncio</em></a>`).join('')}<a class="g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.r.replace(' e 215','')+', São Paulo - SP')}">Abrir no Google Maps</a></section>`).join('')||'<section>Nenhum imóvel com esses filtros.</section>';
 }
 function chips(){
  const mk=(id,o,v)=>$(id).innerHTML=o.map(([a,t])=>`<button data-v="${a}" aria-pressed="${a==v}">${t}</button>`).join('');
