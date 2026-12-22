@@ -18,9 +18,9 @@ a{color:inherit}button{font:inherit;cursor:pointer}
 </head>
 <body>
 <style>
-header{background:#0a3a94;color:#fff;padding:22px max(4vw,16px) 18px}
+body>header{background:#0a3a94;color:#fff;padding:22px max(4vw,16px) 18px}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;font-weight:800}
-header p{margin:0 0 14px;max-width:68ch}
+body>header p{margin:0 0 14px;max-width:68ch}
 .f{display:flex;flex-wrap:wrap;gap:8px 20px}.f div{display:flex;gap:6px;flex-wrap:wrap}
 .f button{min-height:44px;padding:4px 16px;border-radius:6px;border:2px solid #fff;background:transparent;color:#fff;font-weight:600}
 .f button[aria-pressed=true]{background:#fff;color:#0a3a94}
@@ -31,7 +31,7 @@ header p{margin:0 0 14px;max-width:68ch}
 <div class="f"><div role="group" aria-label="Negócio" id="fb"></div><div role="group" aria-label="Tipo" id="ft"></div></div>
 </header>
 <style>
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,min(42vw,560px))}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,min(46vw,580px))}
 .m{position:sticky;top:0;height:100vh;background:var(--land);overflow:hidden}
 .m svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .z{position:absolute;right:12px;top:12px;display:grid;gap:6px}
@@ -41,6 +41,24 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,min(42vw,560p
 .st{fill:var(--soft);font-weight:600;pointer-events:none}
 @media(max-width:760px){main{display:block}.m{position:relative;height:58vh}}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-area" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 4l16 16M15 4h5v5M9 20H4v-5"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 5v14M3 16h18v3M21 16v-3a3 3 0 0 0-3-3H3M7 10V7h5v3"/></symbol>
+<symbol id="i-bath" viewBox="0 0 24 24"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V6a2.500 2.500 0 0 1 5 0M7 19l-1 2M17 19l1 2"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M3 17v-4l2-1 2-5h10l2 5 2 1v4zM5 12h14M6 17v2M18 17v2M7 14.500h.01M17 14.500h.01"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><path d="M5 4h14v13H5zM5 11h14M7 17v3M17 17v3M8 14h.01M16 14h.01"/></symbol>
+<symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h5l3 8M10 8l4 8H6M14 5h3"/></symbol>
+<symbol id="i-moto" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><path d="M8.5 16.5h5l3-6H8L4 9M15 6h2l1.500 7.500"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.800"/><path d="M8 21l3-7-2-2 2-5 3 1 2 3 3 1M11 14l4 2 1 5M9 8l-3 2v3"/></symbol>
+<symbol id="i-bld" viewBox="0 0 24 24"><path d="M5 21V3h9v18M14 9h5v12M3 21h18M8 7h3M8 11h3M8 15h3"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-sum" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9zM7.500 7.500h.01"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4.500"/><path d="M11.500 11.500 20 20M16 16l2.500-2.500"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/></symbol>
+</defs></svg>
 <main>
 <div class="m" id="map"><svg id="svg" role="group" aria-label="Mapa das ruas com os imóveis numerados"></svg>
 <div class="z"><button id="zi" aria-label="Aproximar">+</button><button id="zo" aria-label="Afastar">−</button><button id="zr" aria-label="Ver tudo">⌂</button></div>
@@ -51,20 +69,44 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,min(42vw,560p
 #list h2{margin:0 0 8px;font-size:18px;line-height:1.25;display:flex;gap:10px;align-items:center}
 #list h2 button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-weight:800}
 #list h2 small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
-.v{display:block;width:100%;aspect-ratio:3/2;border:0;border-radius:8px}
-.vb{position:relative;background:var(--line);border-radius:8px;margin:8px 0 10px;overflow:hidden}.vb::before{content:'Carregando a imagem';position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:14px}.vb .v{position:relative}
-.n{margin:0 0 4px;font-size:14px;color:var(--soft)}
-.a{display:block;text-decoration:none;padding:9px 0}
-.a em{display:table;font-style:normal;font-weight:600;border:2px solid;border-radius:6px;padding:7px 14px;margin-top:6px}.r em{color:var(--rent)}.s em{color:var(--sale)}
-.a:hover u{text-decoration-thickness:2px}
-.a b{font-size:20px;font-weight:800}.r b{color:var(--rent)}.s b{color:var(--sale)}
-.a span{display:block}.a i{font-style:normal;color:var(--soft);font-size:14px;display:block}
-.g{font-size:14px;display:inline-block;padding:8px 0}
+.bd{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start}
+.vb{position:relative;width:100%;aspect-ratio:1;background:var(--line);border-radius:10px;overflow:hidden}
+.vb::before{content:'Carregando';position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:14px}
+.v{position:absolute;left:0;top:0;width:142.86%;height:142.86%;transform:scale(.7);transform-origin:0 0;border:0}
+.n{margin:6px 0 0;font-size:13px;line-height:1.35;color:var(--soft)}
+.g{font-size:14px;display:flex;align-items:center;gap:6px;min-height:44px}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+article{--c:var(--sale)}article.r{--c:var(--rent)}
+article+article{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line)}
+.hd{background:none;color:inherit;padding:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;margin-bottom:10px}
+.hd strong{font-size:26px;line-height:1.1;font-weight:800;color:var(--c);order:1}.hd strong small{font-size:15px;font-weight:600}
+.hd .tp{order:2;background:var(--c);color:var(--on);border-radius:20px;padding:3px 12px;font-size:13px;font-weight:600}.hd>span:last-child{order:3;color:var(--soft);font-size:15px}
+.sp{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:auto auto;justify-content:start;gap:8px 18px;font-size:15px}
+.sp li{display:flex;align-items:center;gap:7px}.sp .i{color:var(--c);width:20px;height:20px}
+#list table{width:100%;border-collapse:collapse;font-size:14px}
+#list th,#list td{padding:7px 0;border-top:1px solid var(--line);text-align:left;font-weight:400;vertical-align:middle}
+#list th{color:var(--soft)}#list th .i{width:16px;height:16px;margin-right:7px;vertical-align:-3px}
+#list td{text-align:right;font-weight:600}.x{color:var(--soft);font-weight:400}
+#list .t td{color:var(--c);font-weight:800;font-size:16px}
+.tg{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 0}.tg span{background:var(--land);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:13px}
+.w{display:flex;gap:7px;margin:10px 0 0;font-size:14px;line-height:1.4;font-weight:600}.w .i{margin-top:1px;color:var(--sale)}
+.ob{margin:8px 0 0;font-size:14px;line-height:1.4;color:var(--soft)}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:12px;border-radius:8px;background:var(--c);color:var(--on);font-weight:600;text-decoration:none;font-size:15px}
+.mt{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:14px 16px 6px}
+.mt h3{margin:0 0 10px;font-size:16px;display:flex;gap:8px;align-items:center}.mt h4{margin:0 0 4px;font-size:15px}
+.bs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}
+.bs ul{list-style:none;margin:0;padding:0;font-size:14px}.bs li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.bs li span{display:flex;flex-wrap:wrap;gap:3px;align-items:center}.bs li i{font-style:normal;color:var(--soft)}.bs strong{white-space:nowrap}
+.ln{background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 6px;font-size:13px;font-weight:600;white-space:nowrap}
+.bs a{font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+#list .mt thead th{font-weight:600;color:var(--ink)}#list .mt thead th+th{text-align:right}#list .mt td{white-space:nowrap;padding-left:8px}#list .mt .pk td{color:var(--sale)}
+#list section.on .tg span{background:var(--bg)}
+@media(max-width:480px){.mt{padding:12px 12px 4px}.bs{gap:6px 14px}.bs li{flex-wrap:wrap}.bd{grid-template-columns:minmax(0,1fr)}.vb{aspect-ratio:16/10}}
 footer{padding:20px;font-size:14px;color:var(--soft)}
 @media(max-width:760px){#list section{scroll-margin-top:12px}}
 </style>
 <div><div id="list"></div>
-<footer>As imagens são do Google Street View e podem ser antigas. Arraste para olhar em volta. As posições seguem o endereço informado no anúncio. Onde o anúncio não dá o número, o pino marca só a rua. Confirme endereço, condomínio, IPTU e disponibilidade com o anunciante.</footer></div>
+<footer>As imagens são do Google Street View e podem ser antigas. Arraste para olhar em volta. As posições seguem o endereço informado no anúncio. Onde o anúncio não dá o número, o pino marca só a rua. O total por mês soma aluguel, condomínio e IPTU informados. Confirme endereço, valores e disponibilidade com o anunciante. Os tempos até o metrô são do Google Maps. Ônibus, moto, bicicleta e a pé: terça, 22 de dezembro de 2026, por volta das 10h30, contando a caminhada até o ponto. Quando há duas linhas, é preciso trocar de ônibus. Carro às 18h: faixa típica de uma terça-feira, medida em quatro pontos do bairro e aplicada aos endereços mais próximos. No horário de pico, o ônibus também demora mais.</footer></div>
 </main>
 <script>
 {
@@ -81,19 +123,40 @@ const P=[
 {r:'Rua Dr. Paulo Carvalho Ferreira, 30',v:[-23.574229,-46.761125,291],q:2,c:[-23.5740733,-46.7610591],l:[['r','c','R$ 2.700/mês','Sobrado, 2 quartos, 75 m²','Condomínio de R$ 740 e IPTU de R$ 190',V+'sobrado-2-quartos-jardim-sarah'+Z+'75m2-aluguel-RS2700-id-2911287119/']]},
 {r:'Rua Marieta Pederneiras Vampré, 300',v:[-23.57525,-46.76073,112],q:2,c:[-23.5750578,-46.7612293],l:[['r','c','R$ 3.900/mês','Sobrado, 3 quartos, 150 m²','IPTU de R$ 165',V+'sobrado-3-quartos-jardim-ester-yolanda'+Z+'150m2-aluguel-RS3900-id-2840473927/']]},
 {r:'Rua Cornélia Vallim Fagundes, 52',v:[-23.574205,-46.760201,291],c:[-23.5741428,-46.7603739],l:[['s','c','R$ 550 mil','Casa, 3 quartos, 145 m²','',V+'casa-3-quartos-jardim-ester-yolanda'+Z+'145m2-venda-RS550000-id-2902570319/']]},
-{r:'Rua Isaura Christiano de Souza, 122',v:[-23.57489,-46.76000,40],q:1,c:[-23.5747832,-46.7598611],l:[
+{r:'Rua Isaura Christiano de Souza, 122',v:[-23.574921,-46.759918,40],c:[-23.5747832,-46.7598611],l:[
 ['r','c','R$ 3.200/mês','Casa, 3 quartos, 200 m²','',V+'casa-3-quartos-jardim-ester-yolanda'+Z+'200m2-aluguel-RS3200-id-2921343616/'],
 ['s','c','R$ 420 mil','Casa, 3 quartos, 200 m²','A mesma que está para alugar',V+'casa-3-quartos-jardim-ester-yolanda'+Z+'200m2-venda-RS420000-id-2921343616/']]},
 {r:'Rua Profa. Abigail Alves Pires',v:[-23.575389,-46.762017,21],q:2,c:[-23.575377,-46.7620508],x:'Número não informado',l:[['r','c','R$ 4.500/mês','Casa, 2 quartos, 270 m²','R$ 4.691 no total',Q+'895731277/alugar/casa-2-quartos-rio-pequeno-sao-paulo']]},
 {r:'Rua Tomé de Lara Falcão, 171',v:[-23.573210,-46.760134,41],c:[-23.5731105,-46.7600409],l:[['s','c','R$ 425 mil','Casa, 3 quartos, 140 m²','',V+'casa-3-quartos-butanta'+Z+'140m2-venda-RS425000-id-2923294447/']]},
 {r:'Rua Manoel Petisco, 181',v:[-23.576358,-46.759907,61],c:[-23.5763314,-46.7598556],l:[['s','c','R$ 670 mil','Sobrado, 3 quartos, 150 m²','',V+'sobrado-3-quartos-butanta'+Z+'150m2-venda-RS670000-id-2868412577/']]},
-{r:'Rua Antônio Macuco Alves, 110',v:[-23.573213,-46.762420,291],c:[-23.5731106,-46.7627175],l:[['s','a','R$ 580 mil','Apartamento, 3 quartos, 96 m²','',V+'apartamento-3-quartos-butanta'+Z+'96m2-venda-RS580000-id-2916521258/']]},
+{r:'Rua Antônio Macuco Alves, 110',v:[-23.573213,-46.762420,291],c:[-23.5731106,-46.7627175],l:[['s','c','R$ 580 mil','Sobrado, 3 quartos, 96 m²','',V+'apartamento-3-quartos-butanta'+Z+'96m2-venda-RS580000-id-2916521258/']]},
 {r:'Rua Octávio de Moraes Lopes, 71',v:[-23.572911,-46.762948,111],c:[-23.5729612,-46.7628056],l:[['s','a','R$ 529 mil','Apartamento, 2 quartos, 74 m²','',V+'apartamento-2-quartos-butanta'+Z+'74m2-venda-RS529000-id-2871695562/']]},
 {r:'Rua Dr. Paulo Carvalho Ferreira, 300',v:[-23.57337,-46.76352,21],q:1,c:[-23.573216,-46.7633228],l:[['r','c','R$ 2.500/mês','Casa em condomínio, 2 quartos, 70 m²','',V+'casa-de-condominio-2-quartos-jardim-sarah'+Z+'70m2-aluguel-RS2500-id-2822109313/']]},
 {r:'Rua Joaquim Celidônio Gomes dos Reis, 35',v:[-23.576844,-46.762632,182],q:1,c:[-23.5769629,-46.7626185],l:[['r','c','R$ 2.920/mês','Sobrado, 3 quartos, 200 m²','',V+'sobrado-3-quartos-jardim-ester'+Z+'200m2-aluguel-RS2920-id-2916816466/']]},
 {r:'Rua Fausto Blasi, 64',v:[-23.576618,-46.759059,61],c:[-23.5765995,-46.7590223],l:[['r','c','R$ 1.000/mês','Casa, 1 quarto, 30 m²','',V+'casa-1-quartos-jardim-ester-yolanda-zona-oeste-sao-paulo-30m2-aluguel-RS1000-id-2927523241/']]},
 {r:'Rua Leyla Haddad',v:[-23.571905,-46.763157,292],q:2,c:[-23.5718896,-46.7631984],x:'Número não informado',l:[['r','c','R$ 3.000/mês','Casa, 2 quartos, 140 m², aceita pets','R$ 3.127 no total',Q+'895910921/alugar/casa-2-quartos-jardim-sarah-sao-paulo']]}
 ];
+const I={
+'2878100081s':{t:'Sobrado em condomínio',m:80,q:2,b:2,v:2,co:690,ip:70,p:434999,ag:'Ligue Imóveis',tg:['Aceita pets','Jardim','Portão eletrônico']},
+'2927298655r':{t:'Apartamento',m:56,q:3,b:1,v:1,co:480,ip:'Isento',p:2400,ag:'Bellarrê Imóveis',tg:['Varanda','Piscina','Elevador','Armários'],o:'Nº 215. Também à venda.'},
+'894572445r':{t:'Apartamento',m:54,q:3,b:1,v:1,p:2600,tot:3390,ag:'QuintoAndar',tg:['Aceita pets','Varanda','Piscina','Armários'],o:'Número não informado. Até o 3º andar.'},
+'2868514635s':{t:'Apartamento',m:51,q:2,b:1,v:1,co:450,ip:70,p:299000,ag:'Moode Imóveis',tg:['Aceita pets','Varanda','Piscina','Academia','Portaria 24 h'],o:'Nº 213. Água e gás incluídos no condomínio.'},
+'2927298655s':{t:'Apartamento',m:56,q:3,b:1,v:1,co:480,ip:'Isento',p:400000,ag:'Bellarrê Imóveis',tg:['Varanda','Piscina','Elevador','Armários'],o:'Nº 215. O mesmo que está para alugar.'},
+'2911287119r':{t:'Sobrado em condomínio',m:75,q:2,b:2,v:2,co:740,ip:190,p:2700,ag:'Flórida Imóveis',tg:['Piscina','Churrasqueira','Salão de festas']},
+'2840473927r':{t:'Sobrado',m:150,q:3,b:3,v:2,ip:165,p:3900,ag:'Flórida Imóveis',tg:['Varanda','Fogão e geladeira','Armários','Portão automático']},
+'2902570319s':{t:'Casa térrea',m:145,q:3,b:2,v:6,co:'Isento',ip:'Isento',p:550000,ag:'Moode Imóveis',tg:['Aceita pets','Quintal','Edícula'],o:'A descrição fala em 250 m² no total.'},
+'2921343616r':{t:'Casa térrea',m:200,q:3,b:2,v:3,ip:328,p:3200,ag:'Flórida Imóveis',tg:['Quintal','Edícula','Churrasqueira'],w:'O anúncio avisa que precisa de reforma.',o:'Também à venda.'},
+'2921343616s':{t:'Casa térrea',m:200,q:3,b:2,v:3,ip:328,p:420000,ag:'Flórida Imóveis',tg:['Quintal','Edícula','Churrasqueira'],w:'O anúncio avisa que precisa de reforma.',o:'A mesma que está para alugar.'},
+'895731277r':{t:'Casa',m:270,q:2,su:1,b:1,v:3,p:4500,tot:4691,ag:'QuintoAndar',tg:['Aceita pets','Varanda','Quintal']},
+'2923294447s':{t:'Casa térrea',m:140,q:3,b:2,v:2,co:'Isento',ip:132,p:425000,ag:'Butantã Imóveis',tg:['Aceita pets','Mobiliada','Quintal','Edícula'],o:'Terreno de 350 m².'},
+'2868412577s':{t:'Sobrado',m:150,q:3,su:1,b:4,v:2,ip:2000,p:670000,ag:'Alonso Imóveis',tg:['Aceita pets','Churrasqueira','Closet','Quintal'],o:'O anúncio não diz se o IPTU é mensal ou anual.'},
+'2916521258s':{t:'Sobrado em condomínio',m:96,q:3,su:1,b:3,v:2,co:550,ip:80,p:580000,ag:'Ligue Imóveis',tg:['Aceita pets','Piscina','Jardim'],o:'O portal classifica como apartamento, mas a descrição diz sobrado.'},
+'2871695562s':{t:'Apartamento',m:74,q:2,su:1,b:2,v:2,co:680,ip:390,p:529000,ag:'Ligue Imóveis',tg:['Aceita pets','Varanda gourmet','Ar-condicionado','Piscina','Portaria 24 h']},
+'2822109313r':{t:'Casa em condomínio',m:70,q:2,b:1,v:2,co:590,ip:130,p:2500,ag:'Moode Imóveis',tg:['Aceita pets','Piscina','Churrasqueira','Playground'],o:'Também à venda por R$ 450 mil.'},
+'2916816466r':{t:'Sobrado',m:200,q:3,b:3,v:2,ip:450,p:2920,ag:'Diagonal Imóveis',tg:['Varanda','2ª casa embaixo','2 salões comerciais'],w:'Um dos salões está alugado para um mercadinho. Pergunte o que entra no aluguel.',o:'Também à venda por R$ 700 mil.'},
+'2927523241r':{t:'Casa',m:30,q:1,b:1,v:0,co:'Isento',ip:50,p:1000,ag:'Mais Padrão',tg:['Água e luz individuais'],o:'Quintal compartilhado.'},
+'895910921r':{t:'Casa',m:140,q:2,b:2,v:2,p:3000,tot:3127,ag:'QuintoAndar',tg:['Aceita pets','Jardim','Quintal']}
+};
 P.sort((a,b)=>a.r.localeCompare(b.r,'pt-BR',{numeric:true}));P.forEach((p,i)=>{p.i=i;p.X=(p.c[1]+46.762)*101917;p.Y=-(p.c[0]+23.575)*111195});
 const $=i=>document.getElementById(i),svg=$('svg');
 const S=G.split('|').map(s=>{const j=s.indexOf(':');return{k:s[0],n:s.slice(1,j),p:s.slice(j+1).split(' ').map(q=>q.split(',').map(Number))}});
@@ -116,8 +179,49 @@ function draw(){
  return `<line x1="${n.ax}" y1="${n.ay}" x2="${x}" y2="${y}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${n.ax}" cy="${n.ay}" r="3" fill="var(--ink)"/><g class="pin" data-i="${n.p.i}" tabindex="0" role="button" aria-label="${n.p.i+1}: ${n.p.r}"><circle cx="${x}" cy="${y}" r="${R}" fill="var(${r?'--rent':'--sale'})" stroke="var(--bg)" stroke-width="2"/>${r&&s?`<path d="M${x} ${y-R+1}A${R-1} ${R-1} 0 0 1 ${x} ${y+R-1}Z" fill="var(--sale)"/>`:''}<text x="${x}" y="${y+5}">${n.p.i+1}</text></g>`}).join('');
  svg.innerHTML=`<defs>${defs}</defs><g transform="translate(${w/2-cx*k} ${h/2-cy*k}) scale(${k})">${base}${lab}</g>${pins}`;
 }
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const R$=n=>'R$ '+Math.round(n).toLocaleString('pt-BR'),pl=(n,a,b)=>`<b>${n}</b> ${n==1?a:b}`;
+function card(a){
+ const d=I[a[5].match(/id-(\d+)/)?.[1]+a[0]]||I[a[5].match(/imovel\/(\d+)/)?.[1]+a[0]],r=a[0]=='r';
+ const val=v=>v==null?'<span class="x">Não informado</span>':typeof v=='number'?R$(v):v;
+ const num=v=>typeof v=='number'?v:0,tot=d.tot||d.p+num(d.co)+num(d.ip);
+ const row=(i,k,v,c='')=>`<tr class="${c}"><th scope="row">${ic(i)}${k}</th><td>${v}</td></tr>`;
+ return `<article class="${a[0]}"><header class="hd"><span class="tp">${r?'Alugar':'Comprar'}</span><strong>${r?R$(d.p)+'<small>/mês</small>':a[2]}</strong><span>${d.t}</span></header>
+<ul class="sp"><li>${ic('area')}<span><b>${d.m}</b> m²</span></li><li>${ic('bed')}<span>${pl(d.q,'quarto','quartos')}${d.su?` (${d.su} suíte)`:''}</span></li><li>${ic('bath')}<span>${pl(d.b,'banheiro','banheiros')}</span></li><li>${ic('car')}<span>${d.v?pl(d.v,'vaga','vagas'):'Sem vaga'}</span></li></ul>
+<table>${d.tot?row('doc','Condomínio e IPTU',R$(d.tot-d.p)):row('bld','Condomínio',val(d.co))+row('doc','IPTU',val(d.ip))}${r?row('sum',d.tot||d.co!=null&&d.ip!=null?'Total por mês':'Total informado',R$(tot),'t'):row('tag','Preço por m²',R$(d.p/d.m),'t')}${row('key','Anunciante',d.ag)}</table>
+<p class="tg">${d.tg.map(x=>`<span>${x}</span>`).join('')}</p>${d.w?`<p class="w">${ic('warn')}<span>${d.w}</span></p>`:''}${d.o?`<p class="ob">${d.o}</p>`:''}
+<a class="bt" href="${a[5]}" target="_blank" rel="noopener">${ic('cam')}Ver fotos do anúncio</a></article>`;
+}
+// transporte por pino: v/b = ônibus até Vila Sônia/Butantã [linhas, minutos]; mv/mb = minutos [carro, moto, bicicleta, a pé]; z = zona medida às 18h
+const T=[
+{v:[['748A-10>7458-10',29],['748A-10>8019-31',31],['477P-10',32]],b:[['8707-10',35],['477P-10',39]],mv:[13,9,19,61],mb:[20,16,29,93],z:'n'},
+{v:[['748A-10>7458-10',28],['748A-10>334',30],['477P-10',32]],b:[['775A-10',31],['477P-10',39]],mv:[12,9,22,57],mb:[19,15,28,89],z:'c'},
+{v:[['748A-10>334',28],['778J-10>7458-10',29],['477P-10',30]],b:[['8707-10',33],['477P-10',37]],mv:[12,8,21,57],mb:[19,15,28,90],z:'c'},
+{v:[['477P-10','24 a 30'],['477P-10>8025-10',24],['778J-10>7458-10',30]],b:[['775V-10',29],['477P-10',30],['775A-10',31],['8707-10',33]],mv:[12,8,21,58],mb:[19,15,28,90],z:'c'},
+{v:[['748A-10>334',31],['477P-10',32],['778J-10>7458-10',32]],b:[['775V-10',31],['775A-10',33],['8707-10',35],['477P-10',39]],mv:[13,9,19,61],mb:[20,16,29,94],z:'n'},
+{v:[['748A-10>334',32],['477P-10',33],['778J-10>7458-10',34]],b:[['775A-10',32],['775V-10',34],['477P-10',40]],mv:[13,10,19,53],mb:[20,16,29,87],z:'l'},
+{v:[['748A-10>334',30],['477P-10',32],['778J-10>7458-10',32]],b:[['775V-10',31],['775A-10',33],['8707-10',34],['477P-10',39]],mv:[12,9,20,55],mb:[19,15,29,88],z:'c'},
+{v:[['477P-10','25 a 32'],['477P-10>7458-10',28],['778J-10>7458-10',29]],b:[['775V-10',30],['477P-10',31],['8707-10',35],['775A-10',36]],mv:[12,9,18,61],mb:[19,15,30,95],z:'s'},
+{v:[['748A-10>334',33],['778J-10>7458-10',34],['477P-10',35]],b:[['775V-10',31],['775A-10',32],['8707-10',36],['477P-10',42]],mv:[13,10,20,62],mb:[20,16,28,94],z:'n'},
+{v:[['477P-10','25 a 31'],['477P-10>8025-10',25],['477P-10>8073-10',26]],b:[['477P-10','31 a 38'],['775V-10',31],['775A-10',33]],mv:[12,9,23,55],mb:[19,15,31,89],z:'l'},
+{v:[['477P-10>8025-10',22],['477P-10','23 a 30'],['477P-10>8073-10',24]],b:[['477P-10',29],['775V-10',29],['775A-10',32],['8707-10',34]],mv:[11,8,21,57],mb:[19,15,28,90],z:'c'},
+{v:[['748R-10>8025-10',27],['748A-10>7458-10',27],['477P-10',31]],b:[['775A-10',32],['8707-10',34],['477P-10',38]],mv:[11,8,22,56],mb:[18,15,29,89],z:'c'},
+{v:[['748A-10>7458-10',30],['748A-10>8019-31',32],['477P-10',33]],b:[['775A-10',32],['8707-10',35],['477P-10',40]],mv:[12,9,20,61],mb:[20,16,29,94],z:'n'},
+{v:[['477P-10>8025-10',22],['477P-10','23 a 29'],['748A-10>7458-10',26]],b:[['775V-10',28],['477P-10',29],['775A-10',33],['8707-10',33]],mv:[11,8,18,59],mb:[19,15,30,92],z:'c'},
+{v:[['748A-10>7458-10',28],['748A-10>8019-31',29],['477P-10',32]],b:[['775A-10',29],['477P-10',39]],mv:[12,9,21,57],mb:[20,16,28,89],z:'c'}
+];
+// carro às 18h: [ida, volta] até Vila Sônia e Butantã
+const H={c:{v:['10 a 26','12 a 26'],b:['14 a 35','12 a 26']},n:{v:['12 a 35','12 a 28'],b:['16 a 35','12 a 28']},s:{v:['12 a 28','12 a 28'],b:['14 a 35','12 a 28']},l:{v:['12 a 28','10 a 26'],b:['14 a 35','12 a 26']}};
+const hm=n=>n<60?n+' min':`${n/60|0} h ${n%60?String(n%60).padStart(2,'0'):''}`;
+function metro(p){
+ const t=T[p.i],h=H[t.z];
+ const col=(n,l,q)=>`<div><h4>${n}</h4><ul>${l.map(([x,m])=>`<li><span>${x.split('>').map(y=>`<b class="ln">${y}</b>`).join('<i aria-label="depois">›</i>')}</span><strong>${m} min</strong></li>`).join('')}</ul><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${p.c}&destination=${encodeURIComponent(q)}&travelmode=transit">Ver rota agora</a></div>`;
+ const row=(i,k,a,b,c='')=>`<tr class="${c}"><th scope="row">${ic(i)}${k}</th><td>${a}</td><td>${b}</td></tr>`;
+ return `<div class="mt"><h3>${ic('bus')}Até o metrô</h3><div class="bs">${col('Vila Sônia',t.v,'Estação Vila Sônia Metrô, São Paulo')}${col('Butantã',t.b,'Estação Butantã Metrô, São Paulo')}</div>
+<table><thead><tr><th scope="col">Sem ônibus</th><th scope="col">Vila Sônia</th><th scope="col">Butantã</th></tr></thead><tbody>${row('car','Carro às 10h30',hm(t.mv[0]),hm(t.mb[0]))}${row('car','Carro às 18h, ida',h.v[0]+' min',h.b[0]+' min','pk')}${row('car','Carro às 18h, volta',h.v[1]+' min',h.b[1]+' min','pk')}${row('moto','Moto',hm(t.mv[1]),hm(t.mb[1]))}${row('bike','Bicicleta',hm(t.mv[2]),hm(t.mb[2]))}${row('walk','A pé',hm(t.mv[3]),hm(t.mb[3]))}</tbody></table></div>`;
+}
 function list(){
- $('list').innerHTML=P.filter(p=>vis(p).length).map(p=>`<section id="p${p.i}" class="${p.i==sel?'on':''}"><h2><button data-i="${p.i}" aria-label="Mostrar ${p.i+1} no mapa">${p.i+1}</button><span>${p.r}<small>${p.x||''}</small></span></h2>${p.v?`<div class="vb"><iframe class="v" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="${p.q==2?'Vista da rua':'Frente do imóvel'}: ${p.r}" src="https://www.google.com/maps/embed?pb=!3m1!1spt-BR!5m1!1spt-BR!6m7!1m6!2m2!1d${p.v[0]}!2d${p.v[1]}!3f${p.v[2]}!4f5!5f0.7"></iframe></div>${p.q?`<p class="n">${p.q==1?'Fachada provável: o número não aparece na imagem.':'Vista da rua, não do imóvel: não localizei a fachada.'}</p>`:''}`:''}${vis(p).map(a=>`<a class="a ${a[0]}" href="${a[5]}" target="_blank" rel="noopener"><span><b>${a[2]}</b> ${a[0]=='r'?'para alugar':'à venda'}</span><u>${a[3]}</u>${a[4]?`<i>${a[4]}</i>`:''}<em>Ver fotos do anúncio</em></a>`).join('')}<a class="g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.r.replace(' e 215','')+', São Paulo - SP')}">Abrir no Google Maps</a></section>`).join('')||'<section>Nenhum imóvel com esses filtros.</section>';
+ $('list').innerHTML=P.filter(p=>vis(p).length).map(p=>`<section id="p${p.i}" class="${p.i==sel?'on':''}"><h2><button data-i="${p.i}" aria-label="Mostrar ${p.i+1} no mapa">${p.i+1}</button><span>${p.r}<small>${p.x||''}</small></span></h2><div class="bd"><div class="ph"><div class="vb"><iframe class="v" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="${p.q==2?'Vista da rua':'Frente do imóvel'}: ${p.r}" src="https://www.google.com/maps/embed?pb=!3m1!1spt-BR!5m1!1spt-BR!6m7!1m6!2m2!1d${p.v[0]}!2d${p.v[1]}!3f${p.v[2]}!4f5!5f0.7"></iframe></div>${p.q?`<p class="n">${p.q==1?'Fachada provável':'Só a rua: fachada não localizada'}</p>`:''}<a class="g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.r.replace(' e 215','')+', São Paulo - SP')}">${ic('pin')}Google Maps</a></div><div>${vis(p).map(card).join('')}</div></div>${metro(p)}</section>`).join('')||'<section>Nenhum imóvel com esses filtros.</section>';
 }
 function chips(){
  const mk=(id,o,v)=>$(id).innerHTML=o.map(([a,t])=>`<button data-v="${a}" aria-pressed="${a==v}">${t}</button>`).join('');
