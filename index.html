@@ -31,7 +31,7 @@ body>header p{margin:0 0 14px;max-width:68ch}
 <div class="f"><div role="group" aria-label="Negócio" id="fb"></div><div role="group" aria-label="Tipo" id="ft"></div></div>
 </header>
 <style>
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,min(46vw,580px))}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,50vw,1080px)}
 .m{position:sticky;top:0;height:100vh;background:var(--land);overflow:hidden}
 .m svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .z{position:absolute;right:12px;top:12px;display:grid;gap:6px}
@@ -101,11 +101,17 @@ article+article{margin-top:18px;padding-top:18px;border-top:1px dashed var(--lin
 .bs a{font-size:14px;display:inline-flex;align-items:center;min-height:44px}
 #list .mt thead th{font-weight:600;color:var(--ink)}#list .mt thead th+th{text-align:right}#list .mt td{white-space:nowrap;padding-left:8px}#list .mt .pk td{color:var(--sale)}
 #list section.on .tg span{background:var(--bg)}
-@media(max-width:480px){.mt{padding:12px 12px 4px}.bs{gap:6px 14px}.bs li{flex-wrap:wrap}.bd{grid-template-columns:minmax(0,1fr)}.vb{aspect-ratio:16/10}}
+.pn{container-type:inline-size}
+@container (min-width:600px){.bd{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:22px}#list section{padding:22px 26px}}
+@container (min-width:800px){#list section{padding:28px 34px}#list h2{font-size:22px}.bd{gap:30px}.vb{aspect-ratio:5/4}
+.hd strong{font-size:32px}.hd>span:last-child,.sp{font-size:17px}.sp{gap:10px 28px}.sp .i{width:23px;height:23px}
+#list table,.bs ul,.ob,.w,.bs a,.g{font-size:16px}#list th,#list td{padding:9px 0}#list .t td{font-size:19px}.tg span,.ln{font-size:15px}.n{font-size:14px}.bt{font-size:16px}
+.mt{padding:20px 24px 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 34px;align-items:start}.mt h3{grid-column:1/-1;font-size:19px}.mt h4{font-size:17px}.bs{grid-template-columns:minmax(0,1fr);gap:4px}}
+@container (max-width:480px){.mt{padding:12px 12px 4px}.bs{gap:6px 14px}.bs li{flex-wrap:wrap}.bd{grid-template-columns:minmax(0,1fr)}.vb{aspect-ratio:16/10}}
 footer{padding:20px;font-size:14px;color:var(--soft)}
 @media(max-width:760px){#list section{scroll-margin-top:12px}}
 </style>
-<div><div id="list"></div>
+<div class="pn"><div id="list"></div>
 <footer>As imagens são do Google Street View e podem ser antigas. Arraste para olhar em volta. As posições seguem o endereço informado no anúncio. Onde o anúncio não dá o número, o pino marca só a rua. O total por mês soma aluguel, condomínio e IPTU informados. Confirme endereço, valores e disponibilidade com o anunciante. Os tempos até o metrô são do Google Maps. Ônibus, moto, bicicleta e a pé: terça, 22 de dezembro de 2026, por volta das 10h30, contando a caminhada até o ponto. Quando há duas linhas, é preciso trocar de ônibus. Carro às 18h: faixa típica de uma terça-feira, medida em quatro pontos do bairro e aplicada aos endereços mais próximos. No horário de pico, o ônibus também demora mais.</footer></div>
 </main>
 <script>
