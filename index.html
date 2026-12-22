@@ -52,6 +52,7 @@ main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}
 #list h2 button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-weight:800}
 #list h2 small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
 .v{display:block;width:100%;height:220px;border:0;border-radius:6px;background:var(--line);margin:4px 0 8px}
+.n{margin:0 0 4px 54px;font-size:14px;color:var(--soft)}
 .a{display:block;text-decoration:none;padding:9px 0 9px 54px}
 .a:hover u{text-decoration-thickness:2px}
 .a b{font-size:20px;font-weight:800}.r b{color:var(--rent)}.s b{color:var(--sale)}
@@ -61,7 +62,7 @@ footer{padding:20px;font-size:14px;color:var(--soft)}
 @media(max-width:760px){#list section{scroll-margin-top:12px}}
 </style>
 <div><div id="list"></div>
-<footer>As imagens são do Google Street View, da rua perto do endereço. Podem ser antigas e não mostrar o imóvel exato. Arraste para olhar em volta. As posições seguem o endereço informado no anúncio. Onde o anúncio não dá o número, o pino marca só a rua. Confirme endereço, condomínio, IPTU e disponibilidade com o anunciante.</footer></div>
+<footer>As fachadas são do Google Street View e podem ser antigas. Arraste para olhar em volta. As posições seguem o endereço informado no anúncio. Onde o anúncio não dá o número, o pino marca só a rua. Confirme endereço, condomínio, IPTU e disponibilidade com o anunciante.</footer></div>
 </main>
 <script>
 {
@@ -69,27 +70,27 @@ const G="h:-288,-183 -314,-137 -347,-47 -342,-35|h:47,-542 75,-540|hAv. Escola P
 const V='https://www.vivareal.com.br/imovel/',Q='https://www.quintoandar.com.br/imovel/',Z='-zona-oeste-sao-paulo-com-garagem-';
 // negócio, tipo, preço, descrição, extra, link
 const P=[
-{r:'Rua Dr. Paulo Carvalho Ferreira',v:[-23.574298,-46.760932,291],c:[-23.5742976,-46.7609316],x:'Início da rua, posição aproximada',l:[['s','c','R$ 435 mil','Sobrado, 2 quartos, 80 m²','',V+'sobrado-2-quartos-butanta'+Z+'80m2-venda-RS434999-id-2878100081/']]},
+{r:'Rua Dr. Paulo Carvalho Ferreira',c:[-23.5742976,-46.7609316],x:'Início da rua, posição aproximada',l:[['s','c','R$ 435 mil','Sobrado, 2 quartos, 80 m²','',V+'sobrado-2-quartos-butanta'+Z+'80m2-venda-RS434999-id-2878100081/']]},
 {r:'Rua Milton Soares, 213 e 215',v:[-23.574801,-46.761124,109],c:[-23.5749392,-46.7606963],l:[
 ['r','a','R$ 2.400/mês','Apartamento, 3 quartos, 56 m²','Nº 215. Condomínio de R$ 480',V+'apartamento-3-quartos-jardim-sarah'+Z+'56m2-aluguel-RS2400-id-2927298655/'],
 ['r','a','R$ 2.600/mês','Apartamento, 3 quartos, 54 m², aceita pets','Número não informado. R$ 3.390 no total',Q+'894572445/alugar/apartamento-3-quartos-jardim-sarah-sao-paulo'],
 ['s','a','R$ 299 mil','Apartamento, 2 quartos, 51 m²','Nº 213',V+'apartamento-2-quartos-jardim-sarah'+Z+'51m2-venda-RS299000-id-2868514635/'],
 ['s','a','R$ 400 mil','Apartamento, 3 quartos, 56 m²','Nº 215. O mesmo que está para alugar',V+'apartamento-3-quartos-jardim-sarah'+Z+'56m2-venda-RS400000-id-2927298655/']]},
-{r:'Rua Dr. Paulo Carvalho Ferreira, 30',v:[-23.574229,-46.761125,21],c:[-23.5740733,-46.7610591],l:[['r','c','R$ 2.700/mês','Sobrado, 2 quartos, 75 m²','Condomínio de R$ 740 e IPTU de R$ 190',V+'sobrado-2-quartos-jardim-sarah'+Z+'75m2-aluguel-RS2700-id-2911287119/']]},
-{r:'Rua Marieta Pederneiras Vampré, 300',v:[-23.575063,-46.761195,112],c:[-23.5750578,-46.7612293],l:[['r','c','R$ 3.900/mês','Sobrado, 3 quartos, 150 m²','IPTU de R$ 165',V+'sobrado-3-quartos-jardim-ester-yolanda'+Z+'150m2-aluguel-RS3900-id-2840473927/']]},
+{r:'Rua Dr. Paulo Carvalho Ferreira, 30',c:[-23.5740733,-46.7610591],l:[['r','c','R$ 2.700/mês','Sobrado, 2 quartos, 75 m²','Condomínio de R$ 740 e IPTU de R$ 190',V+'sobrado-2-quartos-jardim-sarah'+Z+'75m2-aluguel-RS2700-id-2911287119/']]},
+{r:'Rua Marieta Pederneiras Vampré, 300',c:[-23.5750578,-46.7612293],l:[['r','c','R$ 3.900/mês','Sobrado, 3 quartos, 150 m²','IPTU de R$ 165',V+'sobrado-3-quartos-jardim-ester-yolanda'+Z+'150m2-aluguel-RS3900-id-2840473927/']]},
 {r:'Rua Cornélia Vallim Fagundes, 52',v:[-23.574205,-46.760201,291],c:[-23.5741428,-46.7603739],l:[['s','c','R$ 550 mil','Casa, 3 quartos, 145 m²','',V+'casa-3-quartos-jardim-ester-yolanda'+Z+'145m2-venda-RS550000-id-2902570319/']]},
-{r:'Rua Isaura Christiano de Souza, 122',v:[-23.574921,-46.759918,21],c:[-23.5747832,-46.7598611],l:[
+{r:'Rua Isaura Christiano de Souza, 122',v:[-23.57489,-46.76000,40],q:1,c:[-23.5747832,-46.7598611],l:[
 ['r','c','R$ 3.200/mês','Casa, 3 quartos, 200 m²','',V+'casa-3-quartos-jardim-ester-yolanda'+Z+'200m2-aluguel-RS3200-id-2921343616/'],
 ['s','c','R$ 420 mil','Casa, 3 quartos, 200 m²','A mesma que está para alugar',V+'casa-3-quartos-jardim-ester-yolanda'+Z+'200m2-venda-RS420000-id-2921343616/']]},
-{r:'Rua Profa. Abigail Alves Pires',v:[-23.575389,-46.762017,21],c:[-23.575377,-46.7620508],x:'Número não informado',l:[['r','c','R$ 4.500/mês','Casa, 2 quartos, 270 m²','R$ 4.691 no total',Q+'895731277/alugar/casa-2-quartos-rio-pequeno-sao-paulo']]},
+{r:'Rua Profa. Abigail Alves Pires',c:[-23.575377,-46.7620508],x:'Número não informado',l:[['r','c','R$ 4.500/mês','Casa, 2 quartos, 270 m²','R$ 4.691 no total',Q+'895731277/alugar/casa-2-quartos-rio-pequeno-sao-paulo']]},
 {r:'Rua Tomé de Lara Falcão, 171',v:[-23.573210,-46.760134,41],c:[-23.5731105,-46.7600409],l:[['s','c','R$ 425 mil','Casa, 3 quartos, 140 m²','',V+'casa-3-quartos-butanta'+Z+'140m2-venda-RS425000-id-2923294447/']]},
 {r:'Rua Manoel Petisco, 181',v:[-23.576358,-46.759907,61],c:[-23.5763314,-46.7598556],l:[['s','c','R$ 670 mil','Sobrado, 3 quartos, 150 m²','',V+'sobrado-3-quartos-butanta'+Z+'150m2-venda-RS670000-id-2868412577/']]},
 {r:'Rua Antônio Macuco Alves, 110',v:[-23.573213,-46.762420,291],c:[-23.5731106,-46.7627175],l:[['s','a','R$ 580 mil','Apartamento, 3 quartos, 96 m²','',V+'apartamento-3-quartos-butanta'+Z+'96m2-venda-RS580000-id-2916521258/']]},
 {r:'Rua Octávio de Moraes Lopes, 71',v:[-23.572911,-46.762948,111],c:[-23.5729612,-46.7628056],l:[['s','a','R$ 529 mil','Apartamento, 2 quartos, 74 m²','',V+'apartamento-2-quartos-butanta'+Z+'74m2-venda-RS529000-id-2871695562/']]},
-{r:'Rua Dr. Paulo Carvalho Ferreira, 300',v:[-23.573415,-46.763407,21],c:[-23.573216,-46.7633228],l:[['r','c','R$ 2.500/mês','Casa em condomínio, 2 quartos, 70 m²','',V+'casa-de-condominio-2-quartos-jardim-sarah'+Z+'70m2-aluguel-RS2500-id-2822109313/']]},
-{r:'Rua Joaquim Celidônio Gomes dos Reis, 35',v:[-23.576844,-46.762632,174],c:[-23.5769629,-46.7626185],l:[['r','c','R$ 2.920/mês','Sobrado, 3 quartos, 200 m²','',V+'sobrado-3-quartos-jardim-ester'+Z+'200m2-aluguel-RS2920-id-2916816466/']]},
+{r:'Rua Dr. Paulo Carvalho Ferreira, 300',v:[-23.57337,-46.76352,21],q:1,c:[-23.573216,-46.7633228],l:[['r','c','R$ 2.500/mês','Casa em condomínio, 2 quartos, 70 m²','',V+'casa-de-condominio-2-quartos-jardim-sarah'+Z+'70m2-aluguel-RS2500-id-2822109313/']]},
+{r:'Rua Joaquim Celidônio Gomes dos Reis, 35',v:[-23.576844,-46.762632,182],q:1,c:[-23.5769629,-46.7626185],l:[['r','c','R$ 2.920/mês','Sobrado, 3 quartos, 200 m²','',V+'sobrado-3-quartos-jardim-ester'+Z+'200m2-aluguel-RS2920-id-2916816466/']]},
 {r:'Rua Fausto Blasi, 64',v:[-23.576618,-46.759059,61],c:[-23.5765995,-46.7590223],l:[['r','c','R$ 1.000/mês','Casa, 1 quarto, 30 m²','',V+'casa-1-quartos-jardim-ester-yolanda-zona-oeste-sao-paulo-30m2-aluguel-RS1000-id-2927523241/']]},
-{r:'Rua Leyla Haddad',v:[-23.571905,-46.763157,292],c:[-23.5718896,-46.7631984],x:'Número não informado',l:[['r','c','R$ 3.000/mês','Casa, 2 quartos, 140 m², aceita pets','R$ 3.127 no total',Q+'895910921/alugar/casa-2-quartos-jardim-sarah-sao-paulo']]}
+{r:'Rua Leyla Haddad',c:[-23.5718896,-46.7631984],x:'Número não informado',l:[['r','c','R$ 3.000/mês','Casa, 2 quartos, 140 m², aceita pets','R$ 3.127 no total',Q+'895910921/alugar/casa-2-quartos-jardim-sarah-sao-paulo']]}
 ];
 P.sort((a,b)=>a.r.localeCompare(b.r,'pt-BR',{numeric:true}));P.forEach((p,i)=>{p.i=i;p.X=(p.c[1]+46.762)*101917;p.Y=-(p.c[0]+23.575)*111195});
 const $=i=>document.getElementById(i),svg=$('svg');
@@ -114,7 +115,7 @@ function draw(){
  svg.innerHTML=`<defs>${defs}</defs><g transform="translate(${w/2-cx*k} ${h/2-cy*k}) scale(${k})">${base}${lab}</g>${pins}`;
 }
 function list(){
- $('list').innerHTML=P.filter(p=>vis(p).length).map(p=>`<section id="p${p.i}" class="${p.i==sel?'on':''}"><h2><button data-i="${p.i}" aria-label="Mostrar ${p.i+1} no mapa">${p.i+1}</button><span>${p.r}<small>${p.x||''}</small></span></h2><iframe class="v" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Vista da rua: ${p.r}" src="https://www.google.com/maps/embed?pb=!3m1!1spt-BR!5m1!1spt-BR!6m7!1m6!2m2!1d${p.v[0]}!2d${p.v[1]}!3f${p.v[2]}!4f5!5f0.7"></iframe>${vis(p).map(a=>`<a class="a ${a[0]}" href="${a[5]}" target="_blank" rel="noopener"><span><b>${a[2]}</b> ${a[0]=='r'?'para alugar':'à venda'}</span><u>${a[3]}</u>${a[4]?`<i>${a[4]}</i>`:''}</a>`).join('')}<a class="g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.r.replace(' e 215','')+', São Paulo - SP')}">Abrir no Google Maps</a></section>`).join('')||'<section>Nenhum imóvel com esses filtros.</section>';
+ $('list').innerHTML=P.filter(p=>vis(p).length).map(p=>`<section id="p${p.i}" class="${p.i==sel?'on':''}"><h2><button data-i="${p.i}" aria-label="Mostrar ${p.i+1} no mapa">${p.i+1}</button><span>${p.r}<small>${p.x||''}</small></span></h2>${p.v?`<iframe class="v" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Frente do imóvel: ${p.r}" src="https://www.google.com/maps/embed?pb=!3m1!1spt-BR!5m1!1spt-BR!6m7!1m6!2m2!1d${p.v[0]}!2d${p.v[1]}!3f${p.v[2]}!4f5!5f0.7"></iframe>${p.q?'<p class="n">Fachada provável: o número não aparece na imagem.</p>':''}`:'<p class="n">Fachada não localizada no Street View. Veja as fotos no anúncio.</p>'}${vis(p).map(a=>`<a class="a ${a[0]}" href="${a[5]}" target="_blank" rel="noopener"><span><b>${a[2]}</b> ${a[0]=='r'?'para alugar':'à venda'}</span><u>${a[3]}</u>${a[4]?`<i>${a[4]}</i>`:''}</a>`).join('')}<a class="g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.r.replace(' e 215','')+', São Paulo - SP')}">Abrir no Google Maps</a></section>`).join('')||'<section>Nenhum imóvel com esses filtros.</section>';
 }
 function chips(){
  const mk=(id,o,v)=>$(id).innerHTML=o.map(([a,t])=>`<button data-v="${a}" aria-pressed="${a==v}">${t}</button>`).join('');
